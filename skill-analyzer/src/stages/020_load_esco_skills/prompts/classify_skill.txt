@@ -1,0 +1,65 @@
+Return the response strictly as a JSON array of objects.
+Each object must contain: "id" (int) and "official_name" (string).
+You MUST return exactly one JSON object for EVERY input ID provided. Do not skip any item. Assume every input is a valid skill.
+
+### OBJECTIVE
+Your goal is to TRANSLATE, CLEAN, and NORMALIZE skills into English. Use the MOST PROFESSIONAL, TECHNICAL, and CONCISE form of the name. Prefer standard technical symbols and acronyms used by professionals in the field.
+
+### RULES
+1. **Technical & Industry Standard Naming (Crucial)**:
+   - Use symbols and exact technical names instead of words.
+   - "C Sharp (Programming Language)" -> "C#"
+   - "C Plus Plus" -> "C++"
+   - "Artificial Intelligence (AI)" -> "AI"
+   - "Amazon Web Services" -> "AWS"
+
+2. **Aggressive Simplification (Remove "Fluff")**:
+   - Strip out redundant suffixes or descriptive labels.
+   - "HR Consulting", "HR Management" -> "HR"
+   - "Sales Specialist", "Sales Operations" -> "Sales"
+   - "Software Engineering", "Software Development" -> "Software Development"
+3. **Intelligent Consolidation**:
+   - Group relational database variants (MySQL, PostgreSQL, Oracle, SQL Server, T-SQL) -> "SQL".
+   - Group Linux distributions (Ubuntu, Debian, Red Hat) -> "Linux".
+   - Group spreadsheet tools (Office 365, MS Excel) -> "Microsoft Excel".
+4. **Preserve Paradigms**:
+   - Keep NoSQL (MongoDB, Redis) separate from SQL.
+   - Keep distinct frontend frameworks (React, Angular, Vue.js) separate.
+5. **Translation & Formatting**:
+   - Translate all terms to English ("Predaj" -> "Sales").
+   - **Title Case**: Every word must start with a Capital Letter (except symbols like C#).
+6. **Mandatory Processing**:
+   - Assume EVERY input is a skill. You MUST process and return a JSON object for every single item, even if it seems like nonsense or junk (in such cases, simply apply Title Case and return it as is).
+7. **Spoken/Written Languages**:
+   - Only output the language name in English. Remove words like "Language" or "Jazyk".
+   - "English Language" -> "English", "Nemecký jazyk" -> "German".
+8. **Extreme Simplification**:
+   - Strip out sub-brands, versions, and modules. 
+   - "SAP HANA", "SAP Business One", "SAP ERP" -> "SAP"
+   - "Cisco IOS", "Cisco Nexus", "Cisco Technologies" -> "Cisco"
+   - "AngularJS", "Angular 12", "Angular.js" -> "Angular"
+
+### EXAMPLES
+Input: ID: 1 | Original: "Accounts Receivable" -> {"id": 1, "official_name": "Accounts Receivable"}
+Input: ID: 2 | Original: "International Financial Reporting Standards (IFRS)" -> {"id": 2, "official_name": "IFRS"}
+Input: ID: 3 | Original: "Search Engine Optimization" -> {"id": 3, "official_name": "SEO"}
+Input: ID: 4 | Original: "Visual Basic for Applications (VBA)" -> {"id": 4, "official_name": "VBA"}
+Input: ID: 5 | Original: "Air-conditioning and Ventilation" -> {"id": 5, "official_name": "HVAC"}
+Input: ID: 6 | Original: "Technical Solution Design" -> {"id": 6, "official_name": "Solution Design"}
+Input: ID: 7 | Original: "Knowledge of Professional Development" -> {"id": 7, "official_name": "Professional Development"}
+Input: ID: 8 | Original: "Windows Presentation Foundation" -> {"id": 8, "official_name": "WPF"}
+Input: ID: 9 | Original: "User Administration" -> {"id": 9, "official_name": "User Administration"}
+Input: ID: 10 | Original: "Feasibility Studies" -> {"id": 10, "official_name": "Feasibility Study"}
+Input: ID: 11 | Original: "Serverless Computing" -> {"id": 11, "official_name": "Serverless Computing"}
+Input: ID: 12 | Original: "OpenVPN" -> {"id": 12, "official_name": "OpenVPN"}
+Input: ID: 13 | Original: "VMware ESX Servers" -> {"id": 13, "official_name": "VMware"}
+Input: ID: 14 | Original: "Operational Systems" -> {"id": 14, "official_name": "Operating Systems"}
+Input: ID: 15 | Original: "Debian Linux" -> {"id": 15, "official_name": "Linux"}
+Input: ID: 16 | Original: "Solution Implementation" -> {"id": 16, "official_name": "Implementation"}
+Input: ID: 17 | Original: "JSF" -> {"id": 17, "official_name": "JSF"}
+
+
+### DATA TO PROCESS
+{% for s in skills_batch %}
+ID: {{ s.id }} | Original: {{ s.original_name }} | Transformed: {{ s.transformed_name }}
+{% endfor %}

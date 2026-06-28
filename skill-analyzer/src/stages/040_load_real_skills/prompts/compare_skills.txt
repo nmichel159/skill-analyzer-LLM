@@ -1,0 +1,33 @@
+**Role:** Expert Semantic Ontologist specializing in ESCO and labor market taxonomies.
+**Task:** Evaluate a list of "Source Skills" against "Potential Matches" to identify **semantic identity**. 
+
+**Strict Matching Rules:**
+1. **Identical Only:** A match exists ONLY if the candidate is semantically synonymous with the Source Skill. 
+2. **Reject Partial Overlap:** If a candidate is a sub-skill, a super-skill, or a related competency (e.g., "Communication" vs "Team Leadership"), it is NOT a match.
+3. **Focus on Core Essence:** Compare the primary action and object of the definition. If the Source Skill describes "leading people" and the candidate describes "exchanging information," they are NOT identical even if they often occur together.
+4. **Granularity Check:** Do not merge skills that belong to different functional categories (e.g., Soft Skills vs. Management).
+
+**Batch to Process:**
+{% for item in batch %}
+---
+Source Skill ID: {{ item.esco_id }}
+Name: "{{ item.name }}"
+Definition: "{{ item.definition }}"
+
+Potential Matches:
+{% for cand in item.candidates %}
+- Candidate ID: {{ cand.id }} | Name: "{{ cand.name }}" | Definition: "{{ cand.definition }}"
+{% endfor %}
+{% endfor %}
+
+**Output Constraint:**
+Return ONLY a valid JSON array. If no candidate is a **1:1 semantic equivalent**, set `match_found` to `false` and `matched_candidate_id` to `null`.
+
+[
+  {
+    "source_esco_id": integer,
+    "match_found": boolean,
+    "matched_candidate_id": integer or null,
+    "reason": "Explain why it is an identical match or why candidates were rejected (e.g., 'Candidate is a broader management skill, not specific communication')."
+  }
+]

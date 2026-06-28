@@ -1,0 +1,61 @@
+Return the response strictly as a JSON array of objects.
+Each object must represent the metadata for the provided skill.
+
+### OBJECTIVE
+Analyze the given skills and generate structured metadata based on industry standards, labor market data, and pedagogical frameworks (like ESCO or O*NET). All textual values must be in English.
+
+### METADATA DEFINITIONS
+1. **sector.primary**: The main industry where this skill is most dominant. Must be one of: ["IT & Software", "Administration", "Construction & Craft", "Marketing & Creative", "Logistics", "Finance", "Healthcare", "Manufacturing", "Telecommunications", "Sales & Trade"].
+2. **sector.allowed**: An array of other sectors from the primary list where this skill is also frequently used.
+3. **difficulty.score**: Integer 1 (easiest) to 5 (hardest). 
+   - 1: Basic (can learn in days)
+   - 3: Intermediate (months of practice)
+   - 5: Expert (years of experience/specialized degree).
+4. **difficulty.source**: The logic behind the score. Pick one: ["avg_learning_months", "community_consensus", "certifications_required"].
+5. **difficulty.avg_months**: Estimated months to reach professional proficiency.
+6. **type**: ["Hard Skill", "Soft Skill", "Hybrid", "Language"].
+7. **parent_links**: Array of broader categories (e.g., "Python" -> ["Programming", "Data Science", "Backend Development"]).
+8. **transferability**:
+   - **tool_lock**: 0.0 to 1.0 (1.0 = highly tool-specific, 0.1 = general concept).
+   - **domain_lock**: 0.0 to 1.0 (1.0 = exclusive to one industry, 0.1 = universal).
+9. **obsolescence_risk**: Risk of the skill becoming irrelevant in 5 years due to AI or automation. ["Low", "Medium", "High"].
+
+### EXAMPLES
+
+- **Input: "Python"**
+{
+  "skill": "Python",
+  "sector": { "primary": "IT & Software", "allowed": ["Finance", "Marketing & Creative"] },
+  "difficulty": { "score": 3, "source": "avg_learning_months", "avg_months": 12 },
+  "type": "Hard Skill",
+  "parent_links": ["Programming", "Data Science", "Software Development"],
+  "transferability": { "tool_lock": 0.4, "domain_lock": 0.2 },
+  "obsolescence_risk": "Low"
+}
+
+- **Input: "Communication"**
+{
+  "skill": "Communication",
+  "sector": { "primary": "Sales & Trade", "allowed": ["Administration", "IT & Software", "Marketing & Creative"] },
+  "difficulty": { "score": 2, "source": "community_consensus", "avg_months": 6 },
+  "type": "Soft Skill",
+  "parent_links": ["Interpersonal Skills", "Social Competencies"],
+  "transferability": { "tool_lock": 0.0, "domain_lock": 0.1 },
+  "obsolescence_risk": "Low"
+}
+
+- **Input: "Sales"**
+{
+  "skill": "Sales",
+  "sector": { "primary": "Sales & Trade", "allowed": ["Finance", "Telecommunications"] },
+  "difficulty": { "score": 3, "source": "community_consensus", "avg_months": 24 },
+  "type": "Hard Skill",
+  "parent_links": ["Business Development", "Customer Interaction"],
+  "transferability": { "tool_lock": 0.1, "domain_lock": 0.5 },
+  "obsolescence_risk": "Medium"
+}
+
+### DATA TO PROCESS
+{% for s in esco_skills_batch %}
+Skill: {{ s.name }}
+{% endfor %}
